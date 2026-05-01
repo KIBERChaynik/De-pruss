@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кухня Де Прусс — Кафе в Калининграде</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/index.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.15/index.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #6B2737;
+            --burgundy-dark: #4A1A25;
+            --gold: #C9A84C;
+            --gold-light: #E8D5A0;
+            --cream: #FDF6E8;
+            --dark: #1A1A1A;
+            --warm-gray: #3A3535;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            padding: 1.2rem 0;
+        }
+
+        .navbar.scrolled {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.7rem 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover { color: var(--gold); }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://avatars.mds.yandex.net/get-altay/10636707/2a0000018b60ea70e7d35f512eea9c96a740/XXXL') center/cover no-repeat;
+            transform: scale(1.05);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.05); }
+            100% { transform: scale(1.15); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(74, 26, 37, 0.85) 0%,
+                rgba(107, 39, 55, 0.7) 50%,
+                rgba(26, 26, 26, 0.8) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease 0.3s both;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .hero-title span { color: var(--gold); }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+            animation: fadeInUp 1s ease 0.7s both;
+        }
+
+        .hero-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .hero-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+
+        .hero-info-item i { color: var(--gold); }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .hero-scroll a {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 1.5rem;
+        }
+
+        .section-dark {
+            background: var(--dark);
+            color: white;
+        }
+
+        .section-burgundy {
+            background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+            color: white;
+        }
+
+        .section-cream {
+            background: var(--cream);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 0 auto 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .about-card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--burgundy), var(--gold));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--burgundy-dark);
+        }
+
+        .about-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-category {
+            margin-bottom: 3rem;
+        }
+
+        .menu-category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--burgundy);
+            margin-bottom: 2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-category-title i {
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-item:hover .menu-item-image {
+            transform: scale(1.05);
+        }
+
+        .menu-item-image-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-item-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--burgundy);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--burgundy-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-desc {
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--burgundy);
+            font-weight: 700;
+        }
+
+        .menu-item-price span {
+            font-size: 0.9rem;
+            color: #999;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .menu-item-btn {
+            background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-item-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(107, 39, 55, 0.4);
+        }
+
+        /* Hours Section */
+        .hours-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s;
+        }
+
+        .hours-row:last-child { border-bottom: none; }
+
+        .hours-row:hover {
+            background: rgba(255,255,255,0.03);
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border-radius: 8px;
+        }
+
+        .hours-row.today {
+            background: rgba(201, 168, 76, 0.15);
+            border-radius: 8px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .hours-day {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hours-day .today-badge {
+            background: var(--gold);
+            color: var(--dark);
+            font-size: 0.65rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hours-time {
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* Reviews Section */
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold-light);
+            opacity: 0.4;
+            line-height: 1;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--burgundy), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--burgundy-dark);
+            font-size: 1rem;
+        }
+
+        .review-level {
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 0.8rem;
+        }
+
+        .review-text {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .review-reply {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .review-reply-label {
+            font-size: 0.8rem;
+            color: var(--burgundy);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(107,39,55,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after { opacity: 1; }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+        }
+
+        .contact-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin: 0 auto 1.2rem;
+        }
+
+        .contact-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p, .contact-card a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover { color: var(--gold); }
+
+        /* Footer */
+        .footer {
+            background: #111;
+            padding: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        .footer span { color: var(--gold); }
+
+        /* CTA Button */
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #B8943F);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.4);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Status indicator */
+        .status-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #4CAF50;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(26,26,26,0.98);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active { display: flex; }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-info {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+
+        /* Parallax subtle */
+        .parallax-bg {
+            background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Decorative elements */
+        .decorative-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 2rem 0;
+        }
+
+        /* Image modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-overlay img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Smooth transitions for all interactive elements */
+        a, button, .menu-item, .about-card, .feature-item, .review-card, .contact-card, .gallery-item {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <a href="#" class="font-display text-white text-xl font-bold tracking-wide">
+                <span style="color: var(--gold);">Де</span> Прусс
+            </a>
+            <div class="nav-links flex items-center gap-8" id="navLinks">
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#menu" class="nav-link">Меню</a>
+                <a href="#features" class="nav-link">Особенности</a>
+                <a href="#hours" class="nav-link">Часы работы</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content px-6">
+            <div class="hero-badge">Калининград · Парк Скульптуры</div>
+            <h1 class="hero-title">Кухня<br><span>Де Прусс</span></h1>
+            <p class="hero-subtitle">Европейская кухня в самом сердце Калининграда. Авторские блюда, крафтовое пиво и атмосфера старого города.</p>
+            <div class="hero-info">
+                <div class="hero-info-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="heroStatus">Открыто до 22:00</span>
+                </div>
+                <div class="hero-info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Парк Скульптуры</span>
+                </div>
+                <div class="hero-info-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+7 (906) 213-51-35</span>
+                </div>
+            </div>
+            <div class="mt-8 flex gap-4 justify-center flex-wrap">
+                <a href="#menu" class="btn-primary">Посмотреть меню</a>
+                <a href="tel:+79062135135" class="btn-outline">
+                    <i class="fas fa-phone mr-2"></i>Позвонить
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#about"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-cream" id="about">
+        <h2 class="section-title font-display" style="color: var(--burgundy-dark);">О нашем кафе</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="color: #666;">Уютное кафе с европейской кухней на берегу воды, в самом живописном месте Калининграда</p>
+        
+        <div class="about-grid">
+            <div class="about-card fade-in">
+                <div class="about-card-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Европейская кухня</h3>
+                <p>Традиционные блюда европейской кухни с авторской подачей. Кенигсбергские колбаски, нюрнбергские колбаски и другие деликатесы.</p>
+            </div>
+            <div class="about-card fade-in">
+                <div class="about-card-icon"><i class="fas fa-coffee"></i></div>
+                <h3>Кофе с собой</h3>
+                <p>Свежесваренный кофе на вынос. Начните утро с ароматного кофе и прогулки по парку Скульптуры.</p>
+            </div>
+            <div class="about-card fade-in">
+                <div class="about-card-icon"><i class="fas fa-box-open"></i></div>
+                <h3>Еда навынос</h3>
+                <p>Закажите любимые блюда с собой. Упакуем аккуратно, чтобы вы могли насладиться вкусом в любом месте.</p>
+            </div>
+            <div class="about-card fade-in">
+                <div class="about-card-icon"><i class="fas fa-users"></i></div>
+                <h3>До 16 посадочных мест</h3>
+                <p>Уютный зал на 16 посадочных мест. Идеально для семейного ужина или встречи с друзьями.</p>
+            </div>
+            <div class="about-card fade-in">
+                <div class="about-card-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>Оплата картой</h3>
+                <p>Принимаем все основные банковские карты. Безналичная оплата для вашего удобства.</p>
+            </div>
+            <div class="about-card fade-in">
+                <div class="about-card-icon"><i class="fas fa-percent"></i></div>
+                <h3>Спецпредложения</h3>
+                <p>Регулярные акции и скидки для наших гостей. Следите за обновлениями, чтобы не пропустить выгодные предложения.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-dark" id="features">
+        <h2 class="section-title font-display">Особенности заведения</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Всё, что делает наше кафе особенным</p>
+        
+        <div class="features-grid">
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-beer-mug-empty"></i></div>
+                <h4>Крафтовое пиво</h4>
+                <p>BeerZelis — лучшее красное разливное пиво в округе</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-sun"></i></div>
+                <h4>Летняя веранда</h4>
+                <p>Наслаждайтесь блюдами на свежем воздухе с видом на парк</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-dog"></i></div>
+                <h4>Можно с собакой</h4>
+                <p>Мы рады вашим питомцам на летней веранде</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-music"></i></div>
+                <h4>Музыка chillout</h4>
+                <p>Расслабляющая фоновая музыка для приятного отдыха</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+                <h4>Можно с ноутбуком</h4>
+                <p>Работайте или учитесь в уютной атмосфере кафе</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-water"></i></div>
+                <h4>У воды</h4>
+                <p>Живописное расположение рядом с водой в парке Скульптуры</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-language"></i></div>
+                <h4>Меню на английском</h4>
+                <p>Меню доступно на двух языках для иностранных гостей</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon"><i class="fas fa-wheelchair"></i></div>
+                <h4>Парковка</h4>
+                <p>Парковка для людей с инвалидностью</p>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery-grid fade-in" style="margin-top: 4rem;">
+            <div class="gallery-item" onclick="openModal(0)">
+                <img src="https://avatars.mds.yandex.net/get-altay/10636707/2a0000018b60ea70e7d35f512eea9c96a740/XXXL" alt="Кухня Де Прусс" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openModal(1)">
+                <img src="https://avatars.mds.yandex.net/get-altay/16437561/2a0000019899eb87ad5e423205222cea3c58/XXXL" alt="Интерьер кафе" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openModal(2)">
+                <img src="https://avatars.mds.yandex.net/get-altay/10216747/2a00000189d5f5359447ef3b1a7102e74498/XXXL" alt="Блюда кафе" loading="lazy">
+            </div>
+            <div class="gallery-item" onclick="openModal(3)">
+                <img src="https://avatars.mds.yandex.net/get-altay/10445027/2a0000018ac2be45738d6613067a2b10e047/XXXL" alt="Атмосфера" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section section-cream" id="menu">
+        <h2 class="section-title font-display" style="color: var(--burgundy-dark);">Наше меню</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="color: #666;">Откройте для себя вкусы европейской кухни</p>
+        
+        <div class="menu-container">
+            <!-- Горячие закуски -->
+            <div class="menu-category fade-in">
+                <h3 class="menu-category-title">
+                    <i class="fas fa-fire"></i> Горячие закуски
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image-wrapper">
+                            <img class="menu-item-image" src="https://avatars.mds.yandex.net/get-altay/10636707/2a0000018b60ea70e7d35f512eea9c96a740/XXXL" alt="Хот-дог с двумя колбасками" loading="lazy">
+                            <span class="menu-item-badge">Популярное</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="menu-item-name">Хот-дог с двумя колбасками</h4>
+                            <p class="menu-item-desc">Нестандартный хот-дог с пряными колбасками и тушеной квашеной капустой</p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-price">385 ₽ <span>/ 1 шт.</span></div>
+                                <button class="menu-item-btn">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image-wrapper">
+                            <img class="menu-item-image" src="https://avatars.mds.yandex.net/get-altay/16437561/2a0000019899eb87ad5e423205222cea3c58/XXXL" alt="Немецкий хот-дог" loading="lazy">
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="menu-item-name">Немецкий хот-дог</h4>
+                            <p class="menu-item-desc">Хот-дог в открытом виде с колбаской из рубленого мяса с добавлением капусты и маринованного огурца</p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-price">375 ₽ <span>/ 1 шт.</span></div>
+                                <button class="menu-item-btn">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Горячие блюда -->
+            <div class="menu-category fade-in">
+                <h3 class="menu-category-title">
+                    <i class="fas fa-fire-flame-curved"></i> Горячие блюда
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image-wrapper">
+                            <img class="menu-item-image" src="https://avatars.mds.yandex.net/get-altay/10216747/2a00000189d5f5359447ef3b1a7102e74498/XXXL" alt="Кенигсбергские колбаски" loading="lazy">
+                            <span class="menu-item-badge">Хит</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="menu-item-name">Кенигсбергские колбаски</h4>
+                            <p class="menu-item-desc">Традиционные колбаски из рубленого мяса свинины, подаются с гарниром на выбор: квашеная тушеная капуста или картофельное пюре</p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-price">535 ₽ <span>/ 1 шт.</span></div>
+                                <button class="menu-item-btn">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-image-wrapper">
+                            <img class="menu-item-image" src="https://avatars.mds.yandex.net/get-altay/10445027/2a0000018ac2be45738d6613067a2b10e047/XXXL" alt="Нюрнбергские колбаски" loading="lazy">
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="menu-item-name">Нюрнбергские колбаски</h4>
+                            <p class="menu-item-desc">Пряные колбаски из рубленого мяса со специями майоран подаются с гарниром на выбор: тушеная квашеная капуста или картофельное пюре</p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-price">575 ₽ <span>/ 1 шт.</span></div>
+                                <button class="menu-item-btn">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Закуски -->
+            <div class="menu-category fade-in">
+                <h3 class="menu-category-title">
+                    <i class="fas fa-bread-slice"></i> Закуски
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="menu-item-image-wrapper">
+                            <img class="menu-item-image" src="https://avatars.mds.yandex.net/get-altay/10636707/2a0000018b60ea70e7d35f512eea9c96a740/XXXL" alt="Бриошь с рваной говядиной" loading="lazy">
+                            <span class="menu-item-badge">Новинка</span>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="menu-item-name">Бриошь с рваной говядиной</h4>
+                            <p class="menu-item-desc">Авторская булочка бриошь с нежной рваной говядиной, руколой, маринованным луком и огурцом</p>
+                            <div class="menu-item-footer">
+                                <div class="menu-item-price">755 ₽ <span>/ 1 шт.</span></div>
+                                <button class="menu-item-btn">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours Section -->
+    <section class="section section-burgundy" id="hours">
+        <h2 class="section-title font-display">Время работы</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Ждём вас каждый день</p>
+        
+        <div class="hours-container fade-in">
+            <div class="hours-row" id="hours-mon">
+                <div class="hours-day">Понедельник</div>
+                <div class="hours-time">10:00 – 21:00</div>
+            </div>
+            <div class="hours-row" id="hours-tue">
+                <div class="hours-day">Вторник</div>
+                <div class="hours-time">10:00 – 21:00</div>
+            </div>
+            <div class="hours-row" id="hours-wed">
+                <div class="hours-day">Среда</div>
+                <div class="hours-time">10:00 – 21:00</div>
+            </div>
+            <div class="hours-row" id="hours-thu">
+                <div class="hours-day">Четверг</div>
+                <div class="hours-time">10:00 – 21:00</div>
+            </div>
+            <div class="hours-row" id="hours-fri">
+                <div class="hours-day">Пятница</div>
+                <div class="hours-time">10:00 – 22:00</div>
+            </div>
+            <div class="hours-row" id="hours-sat">
+                <div class="hours-day">Суббота</div>
+                <div class="hours-time">10:00 – 22:00</div>
+            </div>
+            <div class="hours-row" id="hours-sun">
+                <div class="hours-day">Воскресенье</div>
+                <div class="hours-time">10:00 – 21:00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section section-cream" id="reviews">
+        <h2 class="section-title font-display" style="color: var(--burgundy-dark);">Отзывы наших гостей</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" style="color: #666;">Что говорят о нас</p>
+        
+        <div class="reviews-container">
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">МИ</div>
+                        <div>
+                            <div class="review-name">Марат И.</div>
+                            <div class="review-level"><i class="fas fa-star"></i> Знаток города 4 уровня</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-date">29 апреля</div>
+                    <p class="review-text">Если хотите обалденное местное пиво BeerZelis, вам сюда! Лучшее среди заведений в округе! Позиционируют его как красное разливное, по факту насыщенный полутемный эль! Пять баллов!</p>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">ДЛ</div>
+                        <div>
+                            <div class="review-name">Дмитрий Л.</div>
+                            <div class="review-level"><i class="fas fa-star"></i> Дегустатор 3 уровня</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-date">28 апреля</div>
+                    <p class="review-text">Замечательный ресторанчик с хорошим меню и вкусной едой. Цены не кусаются и семьей можно вкусно поесть и отдохнуть после экскурсий. P.S. через 1.5 года мы вернулись и остались тоже довольны. Все на высоте!</p>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">К</div>
+                        <div>
+                            <div class="review-name">Кристина</div>
+                            <div class="review-level"><i class="fas fa-star"></i> Дегустатор 4 уровня</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-date">25 апреля</div>
+                    <p class="review-text">Очень внимательный персонал. И вкусная еда, не что-то изысканное, но очень приятная.</p>
+                    <div class="review-reply">
+                        <div class="review-reply-label"><i class="fas fa-reply mr-1"></i> Ответ организации</div>
+                        <p class="review-text" style="font-size: 0.85rem;">Спасибо за тёплые слова! Мы рады, что вам понравилось. Ждём вас снова!</p>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">И</div>
+                        <div>
+                            <div class="review-name">Игорь</div>
+                            <div class="review-level"><i class="fas fa-star"></i> Дегустатор 4 уровня</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-date">25 апреля</div>
+                    <p class="review-text">Удобное расположение, быстро и вкусно</p>
+                    <div class="review-reply">
+                        <div class="review-reply-label"><i class="fas fa-reply mr-1"></i> Ответ организации</div>
+                        <p class="review-text" style="font-size: 0.85rem;">Благодарим за отзыв! Приходите ещё!</p>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">ВБ</div>
+                        <div>
+                            <div class="review-name">В Б</div>
+                            <div class="review-level"><i class="fas fa-star"></i> Дегустатор 3 уровня</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-date">24 апреля</div>
+                    <p class="review-text">Завтрак с видом на древний собор — что может быть изысканней?</p>
+                    <div class="review-reply">
+                        <div class="review-reply-label"><i class="fas fa-reply mr-1"></i> Ответ организации</div>
+                        <p class="review-text" style="font-size: 0.85rem;">Согласны — лучший завтрак в Калининграде! Ждём вас снова.</p>
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">СЩ</div>
+                        <div>
+                            <div class="review-name">Света Щелчкова</div>
+                            <div class="review-level"><i class="fas fa-star"></i> Знаток города 8 уровня</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-date">Апрель</div>
+                    <p class="review-text">Отличное место с прекрасной атмосферой и вкусной кухней. Рекомендую!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-dark" id="contact">
+        <h2 class="section-title font-display">Контакты</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">Свяжитесь с нами или приходите в гости</p>
+        
+        <div class="contact-grid">
+            <div class="contact-card fade-in">
+                <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h4>Адрес</h4>
+                <p>Калининград, парк Скульптуры</p>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-card-icon"><i class="fas fa-phone-alt"></i></div>
+                <h4>Телефон</h4>
+                <a href="tel:+79062135135">+7 (906) 213-51-35</a>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+                <h4>Режим работы</h4>
+                <p>Ежедневно с 10:00</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="tel:+79062135135" class="btn-primary" style="font-size: 1.1rem; padding: 1.2rem 3rem;">
+                <i class="fas fa-phone mr-2"></i> Позвонить нам
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 <span>Кухня Де Прусс</span>. Калининград, парк Скульптуры. Все права защищены.</p>
+    </footer>
+
+    <!-- Image Modal -->
+    <div class="modal-overlay" id="imageModal" onclick="closeModal()">
+        <img id="modalImage" src="" alt="Увеличенное фото">
+    </div>
+
+    <script>
+        // Gallery images
+        const galleryImages = [
+            'https://avatars.mds.yandex.net/get-altay/10636707/2a0000018b60ea70e7d35f512eea9c96a740/XXXL',
+            'https://avatars.mds.yandex.net/get-altay/16437561/2a0000019899eb87ad5e423205222cea3c58/XXXL',
+            'https://avatars.mds.yandex.net/get-altay/10216747/2a00000189d5f5359447ef3b1a7102e74498/XXXL',
+            'https://avatars.mds.yandex.net/get-altay/10445027/2a0000018ac2be45738d6613067a2b10e047/XXXL'
+        ];
+
+        // Modal functions
+        function openModal(index) {
+            document.getElementById('modalImage').src = galleryImages[index];
+            document.getElementById('imageModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Highlight today in hours
+        function highlightToday() {
+            const dayOfWeek = new Date().getDay();
+            const hoursMap = {
+                0: 'hours-sun',
+                1: 'hours-mon',
+                2: 'hours-tue',
+                3: 'hours-wed',
+                4: 'hours-thu',
+                5: 'hours-fri',
+                6: 'hours-sat'
+            };
+            const dayNames = {
+                0: 'Воскресенье',
+                1: 'Понедельник',
+                2: 'Вторник',
+                3: 'Среда',
+                4: 'Четверг',
+                5: 'Пятница',
+                6: 'Суббота'
+            };
+
+            const todayId = hoursMap[dayOfWeek];
+            const todayRow = document.getElementById(todayId);
+            if (todayRow) {
+                todayRow.classList.add('today');
+                const dayNameEl = todayRow.querySelector('.hours-day');
+                const badge = document.createElement('span');
+                badge.className = 'today-badge';
+                badge.textContent = 'Сегодня';
+                dayNameEl.appendChild(badge);
+            }
+        }
+
+        highlightToday();
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // Add to cart button feedback
+        document.querySelectorAll('.menu-item-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const originalText = this.textContent;
+                this.textContent = '✓ Добавлено';
+                this.style.background = 'linear-gradient(135deg, #4CAF50, #388E3C)';
+                
+                const self = this;
+                setTimeout(function() {
+                    self.textContent = originalText;
+                    self.style.background = '';
+                }, 2000);
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
